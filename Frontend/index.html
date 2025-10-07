@@ -3,10 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bellota+Text:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Julius+Sans+One&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Saira+Stencil+One&family=Yeseva+One&display=swap" rel="stylesheet">
     <title>Estilume</title>
 </head>
 <body>
-    <p id="user-type-message"></p>
+    <div class="backgroundHome"></div>
+    <main class="containerHome">
+        <div class="boxContainers">
+            <div class="containerMenu">
+                <div class="subContainerMenu">
+                    <img src="./icons/estilume logo.png" alt="" id="logo">
+                    <div class="navSections">
+                            <img src="./icons/house-door-fill.svg" alt="">
+                            <a href="./index.html" >Página inicial</a>                        
+                    </div>
+                        <div class="navSections">
+                                <img src="./icons/person-workspace.svg" alt="">
+                                <a href="./turma.html">Minha turma</a>
+                        </div>
+                        <div class="navSections">
+                                <img src="./icons/calendar-week.svg" alt="">
+                                <a href="./tarefas.html">Tarefas</a>
+                        </div>
+                        <div class="navSections">
+                                <img src="./icons/clipboard-data.svg" alt="">
+                                <a href="./media.html">Média final</a>                        
+                        </div>
+                        <div class="navSections">
+                                <img src="./icons/briefcase.svg" alt="">
+                                <a href="./historico.html">Histórico de presença</a>
+                        </div>
+                        <button type="submit" id="logout">Sair da conta</button> 
+                    </div>   
+                </div>
+                
+                <div class="mainContentArea">
+                    <div class="userContainer">
+                        <img src="./icons/person-circle (1).svg" alt="foto de perfil" id="perfil">
+                        <div>
+                            <p id="email">oioi</p>
+                            <p id="tipoPerfil">oioi</p>
+                            <button type="button" id="editProfile">Editar foto de perfil</button>
+                        </div>
+                    </div>
+                    <div class="helloUserContainer">
+                        <img src="./components/homeIlustration.png" alt="">
+                        <div>
+                            <h1></h1>
+                            <p>Pronto para começar o dia?</p>
+                        </div>
+                    </div>
+                    <div class="turmaContainer">
+                        <div class="turmaEstudante">
+                            <p id="turma">Turma:</p> 
+                        </div>
+                        <p>Disciplinas:</p>
+                        <div class="disciplinaContainer">
+                            <a href="./disciplina.html" class="disciplina">
+                                <img src="./components/logoBg.jpg" alt="">
+                                <p id="disciplina">História</p>
+                                <hr>
+                                <p>Ver notas</p>                                    
+                            </a>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </main>
 </body>
 <script src="./script.js"></script>
 </html>

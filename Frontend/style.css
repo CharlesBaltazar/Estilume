@@ -9,7 +9,7 @@ body {
     justify-content: center; 
     align-items: center;    
     height: 100vh;          
-    margin: 0;               
+    margin: 0;           
   }
 .background {
     position: fixed;
@@ -23,7 +23,7 @@ body {
     content: '';
     position: fixed;
     inset: 0;
-    background-image: url('components/logoBg.jpg');
+    background-image: url('./components/logoBg.jpg');
     background-size: cover;
     background-position: center;
     transform: scale(1.1);
@@ -31,7 +31,7 @@ body {
   }
   .containerLogin {
     display: flex;
-    height: 600px;
+    height: 90%;
     width: 90%;
     background-color: #EFA710;
     border-radius: 20px;
@@ -41,7 +41,6 @@ body {
   .leftSlide {
     position: relative;
     width: 50%;
-    height: 100%;
     background-color: white;
     display: flex;
     flex-direction: column;
@@ -69,12 +68,11 @@ body {
 
 .rightSlide {
   width: 50%;
-  height: 100%;
   border-top-right-radius: 12px;
   border-bottom-right-radius: 12px;
   overflow: hidden;
   display: flex;
-  margin-top: 150px;
+  margin-top: 100px;
   flex-direction: column;
   text-align: center;
 }
@@ -151,23 +149,938 @@ body {
     box-shadow: 0 0 5px 2px #E36920;
   }
 
-.btnEntrar{
+#btnEntrar{
     width: 150px;
     padding: 10px;
     border: none;
     border-radius: 6px;
     font-size: 18px;
     font-weight: bold;
-    cursor: pointer;
     box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-    transition: background-color, font-size 0.4s ease;
+    transition: background-color, font-size 0.5s ease;
     margin-bottom: 40px;
     background-color: #E36920;
     color: white;
+    cursor: pointer;
 }
 
-.btnEntrar:hover {
+#btnEntrar:hover {
     background-color: #b65d2a; 
     font-size: 16px;
-    color: #fff;
   }
+
+/* Homepage */
+.backgroundHome{
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    z-index: -1;
+    overflow: hidden;
+  }
+  
+  .backgroundHome::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url('./components/homeBg.jpg');
+    background-size: cover;
+    background-position: center;
+    transform: scale(1.1);
+    z-index: -2;
+  }
+
+.containerHome{
+    background-color: rgba(255, 255, 255, 0.8);
+    width: 95%; 
+    height: 90%; 
+    border-radius: 20px;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+
+}
+
+.boxContainers{
+    display: flex;
+    height: 100%;
+    gap: 30px; /* espaço entre menu e conteúdo principal */
+    width: 100%;
+}
+
+.containerMenu{
+  width: 230px; 
+  margin-right: 30px;
+  background-color: white;
+  border-radius: 20px;
+  min-height: 70%;  
+  height: auto;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);     
+
+}
+
+.subContainerMenu{
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box; 
+  overflow: auto;        
+}
+
+#logo{
+  width: 150px;
+  display: block; 
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.navSections{
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  transition: background-color 0.3s ease;
+  border-radius: 15px; 
+  white-space: nowrap; 
+}
+
+.navSections a{
+  font-size: 13px;       
+  color: #E36920;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.navSections:hover{
+  background-color: #e3dcd897;
+}
+
+#logout{
+  width: 150px;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  transition: background-color, font-size 0.5s ease;
+  margin-bottom: 40px;
+  background-color: #B32800;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+  margin-bottom: 40px; 
+  margin-left: auto;   
+  margin-right: auto;  
+  display: block;     
+}
+
+#logout:hover {
+    background-color: #771c03; 
+    font-size: 16px;
+  }
+
+.mainContentArea {
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+}
+
+.userContainer{
+    flex-shrink: 0;
+    background-color: white;
+    padding: 10px;
+    font-size: 13px;
+    display: flex;
+    gap: 30px;
+    border-radius: 10px; 
+    margin-left: auto;     
+    color: #E36920; 
+}
+
+.userContainer p{
+  margin-bottom: 3px;
+}
+
+#editProfile{
+    background-color: #EFA710;
+    border: none;
+    padding: 5px;
+    font-size: 10px;
+    border-radius: 30px;
+    font-weight: 700;
+    color: white;
+    transition: background-color 0.5s ease;
+    cursor: pointer;
+}
+
+#editProfile:hover {
+    background-color: #b65d2a; 
+  }
+
+.helloUserContainer{
+    background-color: #E36920;
+    display: flex;
+    align-items: center; 
+    width: 90%;          
+    margin-top: 20px;
+    border-radius: 15px;
+    color: white;
+}
+
+.helloUserContainer img{
+    width: 250px;
+}
+
+.turmaEstudante{
+  background-color: #EFA710;
+  padding: 5px;
+  width: 130px;
+  border-radius: 10px;
+  margin-top: 15px;
+  margin-bottom: 10px;
+}
+
+#turma{
+  display: flex;
+  justify-content: flex-start;
+  font-weight: 600;
+  color: white;
+}
+
+
+.turmaContainer p{
+  font-weight: 700;
+  color: #E36920;
+}
+
+.disciplinaContainer{
+  display: flex;
+  margin-top: 15px;
+}
+
+.disciplina{
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  gap: 5px;
+  color: #696969;
+  display: flex;
+  font-size: 13px;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none ;
+}
+
+#disciplina{
+  color: #B32800;
+  font-weight: bolder;
+  font-size: 18px;
+}
+
+.disciplina img{
+  width: 100px;
+  border-radius: 10px;
+  border: 1px solid #FD7F20;
+}
+
+.disciplina hr{
+  width: 100%;
+  border:1px solid #CCCCCC;
+}
+
+.headerContent {
+  margin: 10px;
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;          
+  margin-top: 20px;
+  gap: 5%;                    
+}
+
+
+.sectionNameContainer{
+  flex-grow: 1;  
+  background-color: #E36920;
+  display: flex;
+  padding: 40px;
+  gap: 15px;
+  align-items: center; 
+  margin-top: 20px;
+  border-radius: 15px;
+  color: white;
+}
+
+.sectionNameContainer div{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* garante alinhamento à esquerda */
+  
+}
+
+.sectionNameContainer img {
+  filter: brightness(0) invert(1); /* deixa branco */
+}
+
+.userContainerSections{
+  transform: translateY(-50px); 
+}
+
+.userContainerSections img{
+  height: 60px;
+  width: 60px;
+}
+
+.navBar{
+  position: relative;
+  margin-top: 20px;
+  display: flex;
+  gap: 70px;
+}
+
+.navBar a{
+  text-decoration: none;
+  color: #AAAAAA;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.containerSection{
+  margin: 20px;
+}
+
+.containerSection h3{
+  margin-top: 15px;
+  color: #B32800;
+}
+.navBar .indicator{
+  position: absolute;
+  bottom: -5px;
+  height: 3px;
+  width: 0;                          
+  background-color: #EFA710;
+  border-radius: 4px;
+  transition: left .35s ease, width .35s ease;
+}
+.navBar a.active {
+  color: #B32800; /* cor destacada */
+}
+.alunosProfsContainer{
+  margin-top: 15px;
+}
+.aluno{
+  width: 50%;
+  display: flex;
+  background-color: white;
+  padding: 10px;
+  align-items: center;
+  gap: 15px;
+  font-weight: bold;
+  color: #696969;
+  border-radius: 10px;
+}
+
+#atuacaoTag {
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #fff;
+}
+.tag--1 {
+  background-color: #E9A200;
+}
+.tag--2 {
+  background-color: #FFB817;
+}
+
+.tarefasContainer ul{
+  list-style: none;
+}
+
+.containerMenu .navSections a.active {
+  font-weight: 900;
+  color: #E36920; 
+}
+
+#profsContainer {
+  display: none;
+}
+
+.tarefa{
+  display: flex;
+  justify-content: space-between;
+  background-color: white;
+  padding: 25px;
+  margin-top: 15px;
+  border-radius: 10px;
+  gap: 250px;
+  cursor: pointer;
+  
+}
+
+.nomeTarefa{
+  color: #E36920;
+  font-weight: 700;
+}
+
+.prazoEntrega{
+  display: flex;
+  justify-content: right;
+  gap: 5px;
+  align-items: center;
+  color: #E36920;
+}
+
+.prazoEntrega p{
+  font-size: 12px;
+}
+
+.tarefaTitleContainer{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.atrasoInfo, .concluidaInfo{
+  color: #696969;
+}
+
+/* Média */
+.mediaFinalContainer {
+  background-color: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  overflow-y: auto;
+  width: 80%;
+}
+
+.mediaTable {
+  width: 100%;
+  text-align: center;
+  font-size: 14px;
+  color: #696969;
+}
+
+.mediaTable th {
+  padding: 5px;
+  font-weight: bold;
+  background-color: #FFD55A;
+  color: white;
+  border-radius: 8px;
+}
+
+.mediaTable th.disciplinaHeader {
+  background-color: #B32800;
+}
+
+.mediaTable th.finalHeader {
+  background-color: #E36920;
+}
+
+.mediaTable td {
+  padding: 10px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.disciplinaNome {
+  color: #E36920;
+  font-weight: bold;
+  text-align: left;
+}
+
+/* Calendario */
+.calendarContainer {
+  background-color: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 800px;   /* não passa disso */
+  margin: 0 auto;
+  overflow-y: auto;
+}
+
+.calendarHeader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 20px;
+  color: #E36920;
+}
+
+.calendarHeader h2 {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.calendarNav {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #E36920;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.calendarNav:hover {
+  color: #B32800;
+}
+
+.calendarTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.calendarTable th {
+  color: #B32800;
+  padding: 8px;
+  font-weight: bold;
+}
+
+.calendarTable td {
+  height: 50px;
+  padding: 5px;
+  border: 1px solid #e0e0e0;
+  vertical-align: top;
+  font-size: 13px;
+  color: #696969;
+}
+
+/* Exibição tarefas */
+.exibicaoContainer{
+  display: flex;
+  gap: 40px;
+  text-align: justify;
+}
+
+.explicacaoTarefaContainer{
+  margin-bottom: 15px;
+  color: #626262;
+}
+
+.explicacaoTarefaContainer h3{
+  color: #B32800;
+}
+.explicacaoTarefaContainer ul {
+  margin: 5px 0 0 0;    
+  padding-left: 0;      
+  list-style-position: inside; 
+}
+
+.buttonsContainer{
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+#entregaTarefa{
+  width: 15vw;
+  gap: 15px;
+  display: flex;
+  height: 5vh;
+  padding: 10px;
+  align-items: center;
+  justify-content: center;
+  background-color: #771c03;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#addArquivo{
+  width: 15vw;
+  gap: 15px;
+  display: flex;
+  height: 4vh;
+  padding: 10px;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  border: none;
+  border-radius: 10px;
+  color: #ACACAC;
+  cursor: pointer;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.statusEntrega{
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+
+}
+
+.statusEntrega p{
+  color: #ACACAC;
+  font-size: 14px;
+}
+
+.nota{
+  background-color: #E9A200;
+  padding: 10px;
+  border-radius: 15px;
+}
+
+.nota p{
+  font-size: 18px;
+  color: white;
+}
+
+/* Disciplina */
+.disciplinaPage .tarefa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tarefaInfo {
+  display: flex;
+  flex-direction: column; /* empilha nome e tag */
+  gap: 5px; /* espaço entre o nome e a tag */
+}
+
+.tarefaInfo .tag{
+  justify-content: center;
+}
+
+/* Turma card */
+.turmaCard{
+  background-color: white;
+  padding: 15px;
+  width: 60%;
+  border-radius: 12px;
+  color: #626262;
+}
+
+#turmaDisciplina{
+  font-size: 20px;
+}
+
+.turmaCard hr{
+  width: 60%;
+  border: 0.5px solid #626262;
+  margin-bottom: 10px;
+}
+
+.turmaCard div{
+  display: flex;
+  gap: 8px;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.btnVer, .btnEditar{
+  width: 20%;
+  padding: 7px 9px;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.btnVer{
+  background-color: #B32800;
+  color: white;
+}
+
+.btnEditar{
+  background-color: #E9A200;
+  color: white;
+}
+
+#btnChamada{
+  display: flex;
+  padding: 5px 15px;
+  border: none;
+  border-radius: 15px;
+  background-color: #E9A200;
+  color: white;
+  gap: 5px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#btnAluno{
+  display: flex;
+  margin-left: auto;
+  padding: 5px 10px;
+  border: none;
+  border-radius: 10px;
+  background-color: #E9A200;
+  color: white;
+  cursor: pointer;
+}
+
+.alunoChamada {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 10px;
+  width: 60%;
+  gap: 5px;
+  color: #626262;
+  font-weight: bold;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.alunoChamada label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alunoChamada .faltas {
+  margin: 0 10px;
+  margin-left: auto;
+  color: #a00;
+  font-weight: bold;
+}
+
+.alunoChamada .justificativa {
+  border-radius: 8px;
+  border: none;
+  padding: 5px 10px;
+  background: #ddd;
+}
+.checkPresenca {
+  appearance: none;
+  width: 20px;   
+  height: 20px;
+  border: 1px solid #E36920; 
+  border-radius: 50%;   
+  cursor: pointer;
+  outline: none;
+  background-color: #fff;
+  transition: 0.2s;
+}
+
+.checkPresenca:checked {
+  background-color: #4caf50; 
+}
+
+#acoesChamada{
+  display: flex;
+  gap: 15px;
+}
+
+.btnTerminarCancelar{
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  cursor: pointer;
+  border-radius: 15px;
+  color: white;
+  font-weight: bold;
+}
+
+#btnTerminar{
+  background-color: #EFA710;
+}
+
+#btnCancelar{
+  background-color: #ACACAC;
+}
+
+.devolvidos .nota{
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 0 auto;
+}
+.trimestreContent {
+  display: flex;
+  justify-content: space-between; 
+}
+.mediaFinalArea {
+  margin-right: 150px;
+  display: flex;
+  flex-direction: column;
+}
+
+#btnMediaFinal {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #B32800;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 15px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#btnMediaFinal:hover {
+  background-color: #771c03;
+}
+
+.mediaFinalTexto {
+  font-size: 18px;
+  color: #B32800;
+}
+
+#mediaFinalValor {
+  color: #E9A200;
+  font-size: 22px;
+  margin-left: 5px;
+}
+
+.containerCriacaoTarefa {
+  display: none;
+}
+
+.listaTarefasProfessor {
+  display: block; 
+  margin-top: 20px; 
+}
+
+.listaTarefasProfessor ul {
+  list-style: none;
+  padding: 0;
+}
+
+.criacaoTarefaHeader{
+  display: flex;
+  gap: 20px;
+}
+
+.criacaoTarefaHeader h2{
+  color: #E36920;
+}
+
+#addtarefa{
+  display: flex;
+  padding: 10px;
+  gap: 5px;
+  border-radius: 15px;
+  border: none;
+  color: white;
+  background-color: #E9A200;
+  font-weight: bold;
+}
+
+.tarefaDisplay{
+  display: flex;
+  justify-content: space-between;
+}
+
+.btnTarefas button{
+  background: none;  
+  border: none;  
+  padding: 0;      
+  outline: none;      
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.btnTarefas img{
+  height: 22px;
+  filter: grayscale(100%) brightness(70%); 
+}
+
+/* Modal */
+.modal {
+  padding: 40px;
+  position: fixed;
+  display: none; 
+  z-index: 1000;
+  inset: 0;
+  background-color: rgba(0,0,0,0.6);
+  backdrop-filter: blur(2px);
+}
+
+.modal-content {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 600px;
+  max-width: 90%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.modal-content h2 {
+  font-size: 26px;
+  color: #8b0000;
+  margin-bottom: 20px;
+}
+
+.listaEntregas {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 25px 0;
+}
+
+.itemEntrega {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.userInfo img {
+  width: 40px;
+  height: 40px;
+}
+
+.status {
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 14px;
+  color: #fff;
+}
+
+.status.entregue {
+  background-color: #b52b00;
+}
+
+.status.nao-entregue {
+  background-color: #777;
+}
+
+.verEntregaBtn {
+  background: none;
+  border: none;
+  color: #b52b00;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.verEntregaBtn:hover {
+  color: #ff4400;
+}
+
+#fecharModal {
+  margin-top: 10px;
+  background-color: #b52b00;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  width: 100%;
+  border-radius: 10px;
+  cursor: pointer;
+}
