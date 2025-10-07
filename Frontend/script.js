@@ -14,6 +14,66 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+// --- LÓGICA DE FOTO DE PERFIL CORRIGIDA ---
+const fileInput = document.getElementById('profileInput');
+const editButton = document.getElementById('editProfile');
+const perfilImg = document.getElementById('perfil');
+
+// Exibe a imagem do usuário, se já tiver
+if (usuario?.imagemPerfil && perfilImg) {
+  // CORREÇÃO: Adicionando '/profile/' no path para corresponder à rota do servidor
+  perfilImg.src = `http://localhost:3100/uploads/profile/${usuario.imagemPerfil}`;
+}
+
+// Quando clicar no botão "Editar foto de perfil", abre o seletor de arquivos
+if (editButton && fileInput) {
+  editButton.addEventListener('click', () => fileInput.click());
+
+  // Quando o usuário escolher uma nova imagem, chama a função de upload
+  fileInput.addEventListener('change', async () => {
+    if (fileInput.files.length > 0) {
+      await addFotoPerfil();
+    }
+  });
+}
+
+async function addFotoPerfil() {
+  try {
+    if (!usuario) return alert("Usuário não encontrado.");
+    if (!fileInput) return alert("Elemento de upload não encontrado.");
+
+    const file = fileInput.files?.[0];
+    if (!file) return alert('Nenhuma imagem selecionada.');
+
+    const formData = new FormData();
+    formData.append('imagemPerfil', file); // nome igual ao do multer
+
+    const response = await fetch(`http://localhost:3100/usuario/uploadImage/${usuario.id}`, {
+      method: 'PUT',
+      body: formData
+    });
+
+    const json = await response.json();
+    if (!response.ok || !json.success) {
+      return alert(json.message || 'Erro ao enviar foto de perfil.');
+    }
+
+    // Atualiza a imagem no localStorage e na tela
+    usuario.imagemPerfil = json.imagemPerfil;
+    localStorage.setItem('usuario', JSON.stringify(usuario));
+
+    if (perfilImg) {
+      // CORREÇÃO: Adicionando '/profile/' no path na atualização
+      perfilImg.src = `http://localhost:3100/uploads/profile/${json.imagemPerfil}`;
+    }
+
+    alert('Foto de perfil atualizada com sucesso!');
+  } catch (error) {
+    console.error('Erro ao atualizar foto de perfil:', error);
+    alert('Erro ao enviar foto de perfil. Tente novamente.');
+  }
+}
+
   function verificarTrimestreVazio(tabName) {
     const container = document.getElementById(tabName + "Container");
     const mediaArea = document.querySelector(".mediaFinalArea");
@@ -65,8 +125,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const entregaTarefaBtn = document.getElementById("entregaTarefa");
   const addArquivoBtn = document.getElementById("addArquivo");
   const feedbackContainer = document.querySelector(".feedback"); 
-
-
+  const turmaEstudante = document.querySelector(".turmaEstudante");
+  const disciplinaActionText = document.getElementById("disciplinaActionText");
 
   if (usuario?.tipo === "professor") {
     if (containerProf) containerProf.style.display = "block";
@@ -77,6 +137,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (containerTurma) containerTurma.style.display = "block";
     if (containerCriacaoTarefa) containerCriacaoTarefa.style.display = "block"; 
     if (tarefaTelaAluno) tarefaTelaAluno.style.display = "none"; 
+    if (turmaEstudante) turmaEstudante.style.display = "none";
+    if (disciplinaActionText) disciplinaActionText.textContent = "Ver turmas";
   } else {
     if (containerProf) containerProf.style.display = "none";
     if (listaAlunosProfs) listaAlunosProfs.style.display = "block";
@@ -271,3 +333,192 @@ function configurarLayoutProfessor() {
       if(e.target === modal) fecharModal();
     });
   }
+
+  // Chamada de aula
+(() => {
+  const listContainer = document.getElementById('attendanceList');
+  if (!listContainer) return; // só roda nesta página
+
+  // Busca estudantes a partir do backend
+  const API_BASE = 'http://localhost:3100';
+  async function fetchStudents() {
+      try {
+          const res = await fetch(`${API_BASE}/usuarios`);
+          const data = await res.json();
+          if (!data || !data.data) return [];
+          return data.data
+              .filter(u => (u.tipo || '').toLowerCase() === 'estudante')
+              .map(u => ({ id: u.id, nome: u.nome }));
+      } catch (_) {
+          return [];
+      }
+  }
+
+  const STORAGE_KEY = 'attendance_records_v1';
+
+  function loadRecords() {
+      try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+      } catch (_) {
+          return {};
+      }
+  }
+
+  function saveRecords(records) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  }
+
+  // Estrutura de dados dos registros
+  // { [studentId]: { absences: number, justified: string[] } }
+  let records = loadRecords();
+
+  function ensureStudentRecord(studentId) {
+      if (!records[studentId]) {
+          records[studentId] = { absences: 0, justified: [] };
+      }
+  }
+
+  function renderList(students) {
+      listContainer.innerHTML = '';
+
+      const header = document.createElement('div');
+      header.style.display = 'grid';
+      header.style.gridTemplateColumns = '40px 1fr 120px 240px';
+      header.style.gap = '12px';
+      header.style.marginBottom = '8px';
+      header.style.fontWeight = 'bold';
+      header.innerHTML = '<div></div><div>Alunos</div><div>Faltas</div><div>Justificativa</div>';
+      listContainer.appendChild(header);
+
+      students.forEach(student => {
+          ensureStudentRecord(student.id);
+
+          const row = document.createElement('div');
+          row.style.display = 'grid';
+          row.style.gridTemplateColumns = '40px 1fr 120px 240px';
+          row.style.alignItems = 'center';
+          row.style.gap = '12px';
+          row.style.padding = '10px 12px';
+          row.style.marginBottom = '8px';
+          row.style.background = 'white';
+          row.style.borderRadius = '12px';
+          row.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)';
+
+          // checkbox circular para marcar falta
+          const circle = document.createElement('input');
+          circle.type = 'checkbox';
+          circle.ariaLabel = 'Marcar falta';
+          circle.style.width = '20px';
+          circle.style.height = '20px';
+          circle.style.cursor = 'pointer';
+          circle.style.accentColor = '#E36920';
+
+          const name = document.createElement('div');
+          name.textContent = student.nome;
+
+          const absences = document.createElement('div');
+          absences.textContent = `Faltas: ${records[student.id].absences}`;
+          absences.style.color = '#b32121';
+          absences.style.fontWeight = 'bold';
+
+          const justifyWrap = document.createElement('div');
+          justifyWrap.style.display = 'flex';
+          justifyWrap.style.gap = '8px';
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.placeholder = 'Escreva a justificativa';
+          input.style.flex = '1';
+          input.value = '';
+          const addBtn = document.createElement('button');
+          addBtn.textContent = 'Adicionar';
+
+          function updateAbsencesDisplay() {
+              absences.textContent = `Faltas: ${records[student.id].absences}`;
+          }
+
+          circle.addEventListener('change', () => {
+              ensureStudentRecord(student.id);
+              if (circle.checked) {
+                  records[student.id].absences += 1;
+              } else if (records[student.id].absences > 0) {
+                  records[student.id].absences -= 1;
+              }
+              saveRecords(records);
+              updateAbsencesDisplay();
+          });
+
+          addBtn.addEventListener('click', () => {
+              const text = input.value.trim();
+              if (!text) return;
+              ensureStudentRecord(student.id);
+              records[student.id].justified.push(text);
+              saveRecords(records);
+              input.value = '';
+              renderJustifications(student.id, justifyList);
+          });
+
+          const justifyList = document.createElement('ul');
+          justifyList.style.margin = '8px 0 0 0';
+          justifyList.style.padding = '0 0 0 18px';
+          justifyList.style.gridColumn = '1 / -1';
+
+          function renderJustifications(id, ul) {
+              ul.innerHTML = '';
+              (records[id].justified || []).forEach((j, idx) => {
+                  const li = document.createElement('li');
+                  li.textContent = j;
+                  const rm = document.createElement('button');
+                  rm.textContent = 'remover';
+                  rm.style.marginLeft = '8px';
+                  rm.addEventListener('click', () => {
+                      records[id].justified.splice(idx, 1);
+                      saveRecords(records);
+                      renderJustifications(id, ul);
+                  });
+                  li.appendChild(rm);
+                  ul.appendChild(li);
+              });
+          }
+
+          renderJustifications(student.id, justifyList);
+
+          justifyWrap.appendChild(input);
+          justifyWrap.appendChild(addBtn);
+
+          row.appendChild(circle);
+          row.appendChild(name);
+          row.appendChild(absences);
+          row.appendChild(justifyWrap);
+          listContainer.appendChild(row);
+          listContainer.appendChild(justifyList);
+      });
+  }
+
+  // Carrega lista via fetch
+  let students = [];
+  fetchStudents().then(list => {
+      students = list;
+      renderList(students);
+  });
+
+  // Controles superiores
+  const endBtn = document.getElementById('endAttendance');
+  const cancelBtn = document.getElementById('cancelAttendance');
+
+  if (endBtn) {
+      endBtn.addEventListener('click', () => {
+          alert('Chamada finalizada. Registros salvos no dispositivo.');
+      });
+  }
+  if (cancelBtn) {
+      cancelBtn.addEventListener('click', () => {
+          if (confirm('Cancelar chamada e limpar alterações de hoje?')) {
+              records = {};
+              saveRecords(records);
+              renderList(students);
+          }
+      });
+  }
+})();
+

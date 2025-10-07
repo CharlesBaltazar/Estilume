@@ -1084,3 +1084,9 @@ body {
   border-radius: 10px;
   cursor: pointer;
 }
+
+#perfil {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
